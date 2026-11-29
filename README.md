@@ -33,7 +33,12 @@ The program uses the following Python libraries:
 #### [3. API Key](#api-key)
 The program uses the [OpenWeatherMap API](https://openweathermap.org/current#data) to fetch weather data. To use the API, you need to obtain an API key from OpenWeatherMap.
 
-Once you have your API key, replace the placeholder {API key} with your actual API key in the call_api function in the project.py file.
+The key is read from the `OPENWEATHER_API_KEY` environment variable, so it never goes into the code or into git. Set it before you run the program or the tests:
+
+```
+export OPENWEATHER_API_KEY=your_api_key
+python project.py
+```
 
 #### [4. Unit Selection](#unit-selection)
 You can choose to display the temperature in either °C (Celsius) or °F (Fahrenheit) by entering 'C' or 'F' when prompted. The program will display the data accordingly.

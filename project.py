@@ -1,4 +1,4 @@
-import requests, sys
+import os, requests, sys
 from tabulate import tabulate
 from datetime import date, datetime
 
@@ -72,12 +72,15 @@ def main():
 
 
 def call_api(input, unit):
-    if unit == "C":
-        api_url = f"https://api.openweathermap.org/data/2.5/weather?q={input}&appid=cf9b18c313529565bde1114489b7b076&units=metric"
-    else:
-        api_url = f"https://api.openweathermap.org/data/2.5/weather?q={input}&appid=cf9b18c313529565bde1114489b7b076&units=imperial"
+    api_key = os.environ.get("OPENWEATHER_API_KEY")
+    if not api_key:
+        sys.exit("Set the OPENWEATHER_API_KEY environment variable to your OpenWeatherMap API key.")
 
-    response = requests.get(api_url)
+    units = "metric" if unit == "C" else "imperial"
+    response = requests.get(
+        "https://api.openweathermap.org/data/2.5/weather",
+        params={"q": input, "appid": api_key, "units": units},
+    )
     data = response.json()
 
     return data
